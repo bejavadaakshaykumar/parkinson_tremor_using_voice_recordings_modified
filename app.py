@@ -275,11 +275,27 @@ h1, h2, h3, h4 {
   letter-spacing: 0.06em !important; text-transform: uppercase !important;
   color: #94A3B8 !important;
 }
-[data-testid="stSidebar"] [data-baseweb="select"] div,
-[data-testid="stSidebar"] [data-baseweb="tag"] {
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+  background-color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
   color: #0F172A !important;
 }
-[data-testid="stSidebar"] [data-baseweb="select"] span { color: #0F172A !important; }
+[data-testid="stSidebar"] [data-baseweb="select"] *,
+[data-testid="stSidebar"] [data-baseweb="select"] input,
+[data-testid="stSidebar"] [data-baseweb="select"] svg {
+  color: #0F172A !important;
+  fill: #0F172A !important;
+  -webkit-text-fill-color: #0F172A !important;
+  opacity: 1 !important;
+}
+[data-testid="stSidebar"] [data-baseweb="tag"] {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
+}
+[data-testid="stSidebar"] [data-baseweb="tag"] * {
+  color: #0F172A !important;
+  fill: #0F172A !important;
+}
 [data-testid="stSidebar"] hr { border-color: rgba(148, 163, 184, 0.22) !important; margin: 14px 0 !important; }
 
 /* Sidebar Brand Card */
@@ -358,9 +374,11 @@ h1, h2, h3, h4 {
   font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
   margin-bottom: 14px;
 }
+.hero-shell .hero-h1,
+.hero-shell h1.hero-h1,
 .hero-h1 {
   font-family: 'Plus Jakarta Sans', sans-serif !important;
-  color: #FFFFFF; font-size: 2.15rem; font-weight: 800; line-height: 1.15;
+  color: #FFFFFF !important; font-size: 2.15rem; font-weight: 800; line-height: 1.15;
   margin: 0 0 10px; position: relative; z-index: 2;
 }
 .hero-p {
@@ -2035,7 +2053,8 @@ def render_audio_visuals(info: dict[str, Any], take_label: str):
                 labels=dict(x="Time Frame", y="Freq (0–4 kHz)", color="dB"),
                 title=f"{take_label} — Spectrogram (0–4 kHz)",
             )
-            fs_fig.update_layout(**PLOTLY_LAYOUT, height=260, yaxis=dict(showticklabels=False))
+            fs_fig.update_layout(**PLOTLY_LAYOUT, height=260)
+            fs_fig.update_yaxes(showticklabels=False)
             st.plotly_chart(fs_fig, width="stretch")
         else:
             st.info("Audio too short for spectrogram rendering.")
